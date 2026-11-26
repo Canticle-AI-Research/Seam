@@ -1,8 +1,8 @@
 # History Index
 
-total_entries: 708
-total_tokens: ~367580
-latest_id: 708
+total_entries: 709
+total_tokens: ~368703
+latest_id: 709
 source: HISTORY.md
 schema: v1
 compact: true
@@ -11,6 +11,7 @@ compact: true
 
 | id | date | status | hash | topics | supersedes |
 |---|---|---|---|---|---|
+| 709 | 2026-11-26 | changed | 2527de759fcb5c8a | continuity,verify,history,worktree,+ | 708 |
 | 708 | 2026-11-26 | changed | 43c92a8dc2d76ae3 | correction,docker,pgvector,continuity,+ | 707 |
 | 707 | 2026-11-26 | changed | 46330af965ba40d4 | docker,pgvector,operator,protocol,+ | 706 |
 | 706 | 2026-11-26 | changed | 7694bda271f194c8 | correction,continuity,verify,operator,+ | 705 |
@@ -785,7 +786,7 @@ compact: true
 - consolidation: count=2 latest=#501, #306
 - context: count=4 latest=#626, #316, #315, #314
 - context-budget: count=1 latest=#328
-- continuity: count=126 latest=#708, #707, #706, #705, #704
+- continuity: count=127 latest=#709, #708, #707, #706, #705
 - contract: count=2 latest=#305, #303
 - conversation: count=1 latest=#311
 - core: count=1 latest=#328
@@ -860,7 +861,7 @@ compact: true
 - harden: count=12 latest=#619, #618, #617, #616, #594
 - hardening: count=1 latest=#268
 - harness: count=5 latest=#395, #394, #393, #333, #303
-- history: count=330 latest=#684, #673, #672, #632, #631
+- history: count=331 latest=#709, #684, #673, #672, #632
 - holdout: count=5 latest=#302, #152, #093, #092, #036
 - holographic: count=1 latest=#288
 - hooks: count=1 latest=#561
@@ -944,7 +945,7 @@ compact: true
 - performance: count=4 latest=#447, #364, #363, #362
 - persist: count=39 latest=#622, #571, #547, #530, #529
 - pgvector: count=43 latest=#708, #707, #705, #673, #672
-- plan: count=27 latest=#673, #672, #645, #634, #620
+- plan: count=28 latest=#709, #673, #672, #645, #634
 - planner: count=1 latest=#288
 - planning: count=1 latest=#407
 - positioning: count=1 latest=#538
@@ -1059,7 +1060,7 @@ compact: true
 - unify: count=1 latest=#311
 - vector: count=40 latest=#672, #640, #623, #622, #533
 - vector-adapters: count=1 latest=#359
-- verify: count=503 latest=#708, #706, #705, #704, #703
+- verify: count=504 latest=#709, #708, #706, #705, #704
 - vulnerability: count=1 latest=#296
 - wandr: count=2 latest=#512, #505
 - webui: count=13 latest=#571, #545, #544, #543, #404
@@ -1068,7 +1069,7 @@ compact: true
 - workflow-permissions: count=1 latest=#298
 - workflows: count=1 latest=#501
 - workspace: count=1 latest=#461
-- worktree: count=23 latest=#705, #704, #703, #699, #698
+- worktree: count=24 latest=#709, #705, #704, #703, #699
 - wsl2: count=1 latest=#021
 - xfail: count=1 latest=#303
 - zep: count=1 latest=#384
@@ -1076,7 +1077,7 @@ compact: true
 ## status rollup
 
 - roots: 90
-- changed: 93
+- changed: 94
 - done: 542
 - in-progress: 51
 - planned: 22

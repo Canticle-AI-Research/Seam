@@ -23397,3 +23397,86 @@ then the history-entry collision fix, the security PR (#321), the
 `verify_merge` gaps, the guarded-script volume cleanup, and the SEAM Doctor
 review.
 ---END-ENTRY-#708---
+
+---BEGIN-ENTRY-#709---
+id: 709
+date: 2026-11-26T23:07:03Z
+agent: claude-opus-5-5
+status: changed
+topics: continuity, verify, history, worktree, plan
+commits: fix/history-entry-sequencing-20261126
+refs: HISTORY.md,tools/history/new_entry.py,tools/history/closeout.py
+supersedes: 708
+tokens: 1123
+---
+Post-merge record for PR #323 (HISTORY#705-#708) and the start of the
+history-entry sequencing fix. Recorded on the operator rule that every
+change, addition, removal or manipulation in Seam is tracked in HISTORY.
+
+## Qualification and merge (2026-11-26)
+
+- Independent exact-commit assurance (Fable): FAIL on `4b63706` (corrected by
+  #706), FAIL on `ee237cf` (corrected by #708), PASS on final head
+  `70c68bd24b03f11f98bfc77c3aeb4c65caaa7bda` (reviewer
+  `fable-independent-assurance-20261126e`). Accepted with
+  `tools.agents.assurance accept` for session `892509d9-25a3-466f-afe4-70e3d0ece120`.
+- `pr_lifecycle` PASS (0 active PRs) before push; push passed the pre-push
+  gates without override; PR #323 opened.
+- Required checks on `70c68bd`: `locomo-quickstart-bil2` 15:25:16-15:25:43Z,
+  `repo-hygiene` 15:25:57-15:28:00Z, `chroma-real-smoke` 15:28:01-15:28:18Z,
+  all success. Advisory `pgvector-integration` (Docker daemon unavailable on
+  the runner) and `package-smoke` (`libpython3.12.so.1.0` missing) failed with
+  the same runner faults as on main `35d5648`.
+- Closeout request `892509d9-25a3-466f-afe4-70e3d0ece120-2377ffd5f326d635`
+  queued `TDD_NOT_REQUIRED` (no runtime paths). An independent read-only
+  release reviewer returned `QUALIFIED` at 15:31:00Z; stored with
+  `closeout_queue store`; `closeout_queue admit` then passed.
+- `pr_lifecycle` PASS and PR head equal to the qualified head, rechecked
+  immediately before merge. `gh pr merge 323 --merge` at 15:31:33Z: merge
+  commit `8163d7a85935b5c1bb2b267004248243986f812f`.
+
+## Exact-main verification
+
+Detached worktree `.worktrees/history-post-merge-verify-20261126` at
+`8163d7a` (AGENTS.md exact-commit verification exception; recorded `active`
+in the cleanup ledger at creation). A local snapshot was written there from
+its own history (the HISTORY#705 workaround for the open snapshot gap), then
+`tools.ci.verify_merge` ran without `--plan` and passed on the first attempt
+(exit 0, status PASS, 11 canonical gates). Evidence
+`merge-evidence-pr323.json`, SHA-256
+`f1fd22cef199fb5e8c959823fadd9c70c3d9b101e0fe898972d0bcdf350bd0e9`, kept in the
+task evidence home with the attempt log.
+
+## Cleanup
+
+- Verify worktree removed with `git worktree remove` after a clean status;
+  metadata pruned; 31 MiB freed; ledger item marked `removed` with the
+  evidence hash. Ledger now: 29 retained, 2 active, 2 removed.
+- Root checkout fast-forwarded to `main` at `8163d7a`; branch
+  `docs/history-post-merge-20261126` deleted locally after confirming
+  `70c68bd` is an ancestor of main; GitHub deleted the remote branch. No
+  open PRs, no stashes, clean tree.
+- Checking out `main` printed a hook message, "seam-records: skipped -
+  records checkout is dirty; review it first". Its source and that checkout
+  were not inspected.
+
+## Start of the history-entry sequencing fix
+
+Branch `fix/history-entry-sequencing-20261126` from `8163d7a`; session
+`5ac94aa5-8a07-4b83-97d4-b1059f94e0a9` initialized. Operator-approved design:
+entries are written during work as uniquely named pending files with no
+number and no edits to `HISTORY.md` or derived files; a landing step before
+the PR assigns numbers continuing from main under one lock shared by every
+worktree and rebuilds derived artifacts; required CI and the push gate
+enforce it. Verified basis: `tools/history/new_entry.py` locks in each
+worktree's own git directory (per its docstring, by design), and every
+closeout rewrites `HISTORY_INDEX.md`, both history stream files,
+`.seam/cross_index.md`, and renames the cross-index archive file, so any two
+branches with entries conflict even with correct numbering.
+
+## Open (carried)
+
+Guarded-script per-run volume cleanup (#708) awaits the operator's answer on
+removing session-created temporary volumes automatically; security PR #321;
+the three `verify_merge` gaps (#705); SEAM Doctor review.
+---END-ENTRY-#709---
