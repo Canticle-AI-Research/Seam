@@ -504,7 +504,8 @@ def test_required_hygiene_runs_documentation_regressions():
     assert "if" not in suites[0] and not suites[0].get("continue-on-error")
     assert suites[0]["run"] == (
         "python -m pytest tools/docs/test_sync_references.py "
-        "tests/audit/test_local_gates_match_ci.py tests/audit/test_history_closeout.py -q"
+        "tests/audit/test_local_gates_match_ci.py tests/audit/test_history_closeout.py "
+        "tests/audit/test_history_sequencing.py -q"
     )
     installs = [step["run"] for step in steps if "pip install" in step.get("run", "")]
     assert any("pytest" in run for run in installs)

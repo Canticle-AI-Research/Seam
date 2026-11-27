@@ -60,6 +60,15 @@ while read -r LOCAL_REF LOCAL_SHA REMOTE_REF REMOTE_SHA; do
     --remote "$REMOTE_NAME" \
     --range "$SCAN_BASE" "$LOCAL_SHA" || exit 1
 
+  # History sequencing gate (HISTORY#709), same CLI as required CI: the pushed
+  # tree carries no unlanded pending entries, and its HISTORY.md continues
+  # main append-only with contiguous ids. Land first: tools.history.land.
+  "$PYTHON_BIN" -m tools.history.verify_pending \
+    --repo-root "$REPO_ROOT" --base "$REMOTE_NAME/main" --rev "$LOCAL_SHA" || {
+    echo "[SEAM pre-push] BLOCKED: history not landed; run 'git fetch $REMOTE_NAME' and 'python -m tools.history.land --agent <agent>'." >&2
+    exit 1
+  }
+
   # Signature gate. HISTORY.md is the operator's provenance and copyright
   # record for MIRL and Seam components, so the commit chain carrying it must
   # stay attributable. Signing was already enabled globally, but unsigned

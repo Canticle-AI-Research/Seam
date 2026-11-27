@@ -5,6 +5,14 @@ chronology lives in `HISTORY.md`. Plans are not implementation evidence.
 
 ## Current headline
 
+**2026-11-26 — history entries no longer collide (in protected delivery).**
+Work records unnumbered pending entries under `.seam/history-pending/`;
+`python -m tools.history.land` numbers them after main under one lock shared
+by every worktree; required CI and pre-push run `tools.history.verify_pending`.
+See AGENTS.md Session End and HISTORY#709 onward. PR #322 and #323 deliveries
+are merged and verified; next: security PR #321, the `verify_merge` gaps, then
+the independent SEAM Doctor review.
+
 **2026-11-26 — closeout-queue retirement merged and verified (PR #322).**
 Merge commit `35d5648` passed exact-main `verify_merge` with every canonical
 gate; the queue admits normally. Dependabot security PRs were closed into
