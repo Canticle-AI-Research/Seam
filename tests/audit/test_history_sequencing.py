@@ -951,3 +951,29 @@ def test_history_reference_followed_by_letters_is_not_treated_as_an_entry(repo: 
     assert _land(repo) == [3]
     body = history_lib.parse_entries((repo / "HISTORY.md").read_bytes())[2].body
     assert body == "see HISTORY#3abc and HISTORY#003"
+
+
+def test_relanding_handles_a_zero_padded_supersedes_in_a_hand_edited_pending_file(
+    repo: Path,
+) -> None:
+    from tools.history.pending import write_pending
+
+    _git(repo, "checkout", "-q", "-b", "work")
+    write_pending(repo, slug="a", **_pending_kwargs(body="work"))
+    _land(repo)
+    _commit_all(repo, "landed a")
+    fix = write_pending(repo, slug="fix", **_pending_kwargs(supersedes="3", body="fix"))
+    fix.write_text(fix.read_text().replace("supersedes: 3", "supersedes: 003"))
+    _lose_a_race(repo)
+    assert _land(repo) == [4, 5]
+    assert history_lib.parse_entries((repo / "HISTORY.md").read_bytes())[4].supersedes == "004"
+
+
+def test_a_malformed_supersedes_in_a_pending_file_is_a_land_error(repo: Path) -> None:
+    from tools.history.land import LandError
+    from tools.history.pending import write_pending
+
+    entry = write_pending(repo, slug="a", **_pending_kwargs())
+    entry.write_text(entry.read_text().replace("supersedes: none", "supersedes: 00pending:x"))
+    with pytest.raises(LandError, match="invalid supersedes"):
+        _land(repo)

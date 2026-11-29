@@ -211,6 +211,10 @@ def parse_pending(path: Path) -> PendingEntry:
         raise PendingError(f"{path.name}: key does not match file name")
     if fields["status"] not in VALID_STATUS:
         raise PendingError(f"{path.name}: invalid status")
+    supersedes = fields["supersedes"]
+    if not (supersedes == "none" or re.fullmatch(r"#?\d+", supersedes)
+            or (supersedes.startswith("pending:") and KEY_RE.fullmatch(supersedes[8:]))):
+        raise PendingError(f"{path.name}: invalid supersedes {supersedes!r}")
     body = "\n".join(lines[separator + 1 : -1]).strip("\n")
     return PendingEntry(
         key=key,

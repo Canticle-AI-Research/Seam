@@ -134,7 +134,7 @@ def _parse(data: bytes, where: str) -> list[Entry]:
 
 TAIL_REF = re.compile(rb"HISTORY#(\d+)(?![\w])(?:-(#?)(\d+)(?![\w]))?")
 RELANDED_KEY = re.compile(r"^\d{8}T\d{6}Z-relanded-(\d+)-")
-SUPERSEDES_LINE = re.compile(rb"(?m)^supersedes: #?0*(\d+)\r?$")
+SUPERSEDES_LINE = re.compile(rb"(?m)^supersedes: (#?0*(\d+))\r?$")
 BARE_REF = "(?<![#\\w-])#0*{id}(?!\\d)"
 
 
@@ -225,8 +225,8 @@ def _unland(repo_root: Path, old_base: str) -> tuple[list[Path], dict[int, str]]
         original = existing.read_bytes()
         updated = _unresolve_bytes(original, keys)
         match = SUPERSEDES_LINE.search(updated)
-        if match and int(match.group(1)) in keys:
-            updated = (updated[: match.start(1)] + f"pending:{keys[int(match.group(1))]}".encode()
+        if match and int(match.group(2)) in keys:
+            updated = (updated[: match.start(1)] + f"pending:{keys[int(match.group(2))]}".encode()
                        + updated[match.end(1):])
         if updated != original:
             pending_updates[existing] = (original, updated)
