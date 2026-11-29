@@ -125,6 +125,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--supersedes", default=None)
     parser.add_argument("--body-file", help="Path to the entry body text.")
     parser.add_argument(
+        "--slug", default="entry", help="Short lowercase name for the pending entry file."
+    )
+    parser.add_argument(
+        "--observed-at", default=None, help="UTC time the issue was noticed (optional)."
+    )
+    parser.add_argument(
         "--resume-entry",
         type=_positive_int,
         help="Skip append and resume derived rebuilds for this latest HISTORY entry id.",
@@ -152,6 +158,7 @@ def main(argv: list[str] | None = None) -> int:
             )
 
     starting_latest = _latest_entry_id()
+    pending_recorded = False
     active_entry_id = args.resume_entry
     try:
         if args.resume_entry is not None:
@@ -162,30 +169,32 @@ def main(argv: list[str] | None = None) -> int:
                 )
             _run("rebuild HISTORY_INDEX", ("tools.history.rebuild_index",))
         else:
-            body = Path(args.body_file).read_text(encoding="utf-8")
-            new_entry_args = [
-                "tools.history.new_entry",
+            # HISTORY#709: work records an unnumbered pending entry; numbers and
+            # derived history artifacts are produced only by tools.history.land.
+            pending_args = [
+                "tools.history.pending",
+                "record",
                 "--agent",
                 args.agent,
                 "--status",
                 args.status,
                 "--topics",
                 args.topics,
+                "--slug",
+                args.slug,
                 "--commits",
                 args.commits,
                 "--refs",
                 args.refs,
-                "--body",
-                body,
+                "--body-file",
+                str(Path(args.body_file).resolve()),
             ]
             if args.supersedes:
-                new_entry_args += ["--supersedes", args.supersedes]
-            _run("append HISTORY entry", new_entry_args)
-            active_entry_id = _latest_entry_id()
-            if active_entry_id is None or active_entry_id == starting_latest:
-                raise CloseoutStepError("confirm appended HISTORY entry", 1)
-            # new_entry rebuilds the index itself; this explicit rebuild keeps the
-            # manual Session-End dependency visible and repairs partial old runs.
+                pending_args += ["--supersedes", args.supersedes]
+            if args.observed_at:
+                pending_args += ["--observed-at", args.observed_at]
+            _run("record pending HISTORY entry", pending_args)
+            pending_recorded = True
             _run("rebuild HISTORY_INDEX", ("tools.history.rebuild_index",))
 
         _run("mirror history streams", ("tools.streams.history_adapter",))
@@ -217,6 +226,13 @@ def main(argv: list[str] | None = None) -> int:
                 f"--resume-entry {latest_after_failure} to avoid a duplicate entry.",
                 file=sys.stderr,
             )
+        elif pending_recorded:
+            print(
+                "[closeout] The pending entry was already recorded under "
+                ".seam/history-pending/; do not record it again. After fixing the "
+                f"failure, re-run the gates with --resume-entry {starting_latest}.",
+                file=sys.stderr,
+            )
         elif active_entry_id is not None:
             print(
                 f"[closeout] Re-run the same --resume-entry {active_entry_id} command "
@@ -225,6 +241,15 @@ def main(argv: list[str] | None = None) -> int:
             )
         return exc.returncode
 
+    if args.resume_entry is None:
+        print(
+            "\n[closeout] OK -- pending entry recorded and all preflight gates pass.\n"
+            "Stage it with your source files, e.g.:\n"
+            "    git add <your source files> .seam/history-pending/\n"
+            "Before opening the PR, land it: git fetch origin && "
+            "python -m tools.history.land --agent <agent>"
+        )
+        return 0
     print(
         "\n[closeout] OK -- chain prepared and all preflight gates pass.\n"
         "Stage the chain + your source files (including PROJECT_STATUS.md if you "

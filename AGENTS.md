@@ -188,8 +188,18 @@ open condition, not permission to continue silently.
 ## Session End
 
 If state changed:
-1. Append one entry to `HISTORY.md`.
-2. Rebuild `HISTORY_INDEX.md`.
+1. Record one entry for the completed job: `python -m tools.history.closeout ...
+   --slug <name>` writes an unnumbered pending entry under
+   `.seam/history-pending/` (commit it with the work). Every change, addition,
+   removal or manipulation is recorded; the entry is part of completing the job.
+   Before the PR is pushed, update the branch from main and run
+   `python -m tools.history.land --agent <agent>` once: under the history lock
+   shared by every worktree it numbers pending entries after main's latest
+   (completion order; `date` = landing time, `observed_at`/`completed_at` =
+   when the work happened), resolves `pending:<key>` references, and runs the
+   derived chain below. Never append numbered entries by hand on a branch;
+   required CI and pre-push run `tools.history.verify_pending` (HISTORY#709).
+2. Rebuild `HISTORY_INDEX.md` (landing does this).
 3. Write one snapshot JSON.
 4. Run `python -m tools.history.verify_integrity`, `python -m tools.history.verify_routing`, `python -m tools.history.verify_handoffs`, `python -m tools.history.verify_continuity`, `python -m tools.streams.verify_streams`, and `python -m tools.docs.verify_wiki`.
 5. If `ROADMAP.md` changed: rerun `python -m tools.streams.roadmap_parser` to refresh the roadmap stream + state view; if any stream changed: rerun `python -m tools.streams.rebuild_cross_index` to refresh the derived global timeline.
@@ -352,6 +362,8 @@ Bounded reading protocol that keeps session-start cost flat as the repo grows. T
 ## Invariants
 
 - `HISTORY.md` is append-only.
+- HISTORY entry numbers are assigned only by `tools.history.land`; work records
+  unnumbered pending entries, so concurrent worktrees never collide.
 - `HISTORY_INDEX.md` is derived state.
 - Snapshot integrity must be verified before use.
 - Status updates never edit old entries; use `supersedes`.

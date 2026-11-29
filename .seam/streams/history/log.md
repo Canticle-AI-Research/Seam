@@ -23397,3 +23397,319 @@ then the history-entry collision fix, the security PR (#321), the
 `verify_merge` gaps, the guarded-script volume cleanup, and the SEAM Doctor
 review.
 ---END-ENTRY-#708---
+
+---BEGIN-ENTRY-#709---
+id: 709
+date: 2026-11-29T21:57:07Z
+completed_at: 2026-11-26T23:07:03Z
+agent: claude-opus-5-5
+status: changed
+topics: continuity, verify, history, worktree, plan
+commits: fix/history-entry-sequencing-20261126
+refs: HISTORY.md,tools/history/new_entry.py,tools/history/closeout.py
+supersedes: 708
+tokens: 1123
+---
+Post-merge record for PR #323 (HISTORY#705-#708) and the start of the
+history-entry sequencing fix. Recorded on the operator rule that every
+change, addition, removal or manipulation in Seam is tracked in HISTORY.
+
+## Qualification and merge (2026-11-26)
+
+- Independent exact-commit assurance (Fable): FAIL on `4b63706` (corrected by
+  #706), FAIL on `ee237cf` (corrected by #708), PASS on final head
+  `70c68bd24b03f11f98bfc77c3aeb4c65caaa7bda` (reviewer
+  `fable-independent-assurance-20261126e`). Accepted with
+  `tools.agents.assurance accept` for session `892509d9-25a3-466f-afe4-70e3d0ece120`.
+- `pr_lifecycle` PASS (0 active PRs) before push; push passed the pre-push
+  gates without override; PR #323 opened.
+- Required checks on `70c68bd`: `locomo-quickstart-bil2` 15:25:16-15:25:43Z,
+  `repo-hygiene` 15:25:57-15:28:00Z, `chroma-real-smoke` 15:28:01-15:28:18Z,
+  all success. Advisory `pgvector-integration` (Docker daemon unavailable on
+  the runner) and `package-smoke` (`libpython3.12.so.1.0` missing) failed with
+  the same runner faults as on main `35d5648`.
+- Closeout request `892509d9-25a3-466f-afe4-70e3d0ece120-2377ffd5f326d635`
+  queued `TDD_NOT_REQUIRED` (no runtime paths). An independent read-only
+  release reviewer returned `QUALIFIED` at 15:31:00Z; stored with
+  `closeout_queue store`; `closeout_queue admit` then passed.
+- `pr_lifecycle` PASS and PR head equal to the qualified head, rechecked
+  immediately before merge. `gh pr merge 323 --merge` at 15:31:33Z: merge
+  commit `8163d7a85935b5c1bb2b267004248243986f812f`.
+
+## Exact-main verification
+
+Detached worktree `.worktrees/history-post-merge-verify-20261126` at
+`8163d7a` (AGENTS.md exact-commit verification exception; recorded `active`
+in the cleanup ledger at creation). A local snapshot was written there from
+its own history (the HISTORY#705 workaround for the open snapshot gap), then
+`tools.ci.verify_merge` ran without `--plan` and passed on the first attempt
+(exit 0, status PASS, 11 canonical gates). Evidence
+`merge-evidence-pr323.json`, SHA-256
+`f1fd22cef199fb5e8c959823fadd9c70c3d9b101e0fe898972d0bcdf350bd0e9`, kept in the
+task evidence home with the attempt log.
+
+## Cleanup
+
+- Verify worktree removed with `git worktree remove` after a clean status;
+  metadata pruned; 31 MiB freed; ledger item marked `removed` with the
+  evidence hash. Ledger now: 29 retained, 2 active, 2 removed.
+- Root checkout fast-forwarded to `main` at `8163d7a`; branch
+  `docs/history-post-merge-20261126` deleted locally after confirming
+  `70c68bd` is an ancestor of main; GitHub deleted the remote branch. No
+  open PRs, no stashes, clean tree.
+- Checking out `main` printed a hook message, "seam-records: skipped -
+  records checkout is dirty; review it first". Its source and that checkout
+  were not inspected.
+
+## Start of the history-entry sequencing fix
+
+Branch `fix/history-entry-sequencing-20261126` from `8163d7a`; session
+`5ac94aa5-8a07-4b83-97d4-b1059f94e0a9` initialized. Operator-approved design:
+entries are written during work as uniquely named pending files with no
+number and no edits to `HISTORY.md` or derived files; a landing step before
+the PR assigns numbers continuing from main under one lock shared by every
+worktree and rebuilds derived artifacts; required CI and the push gate
+enforce it. Verified basis: `tools/history/new_entry.py` locks in each
+worktree's own git directory (per its docstring, by design), and every
+closeout rewrites `HISTORY_INDEX.md`, both history stream files,
+`.seam/cross_index.md`, and renames the cross-index archive file, so any two
+branches with entries conflict even with correct numbering.
+
+## Open (carried)
+
+Guarded-script per-run volume cleanup (#708) awaits the operator's answer on
+removing session-created temporary volumes automatically; security PR #321;
+the three `verify_merge` gaps (#705); SEAM Doctor review.
+---END-ENTRY-#709---
+
+---BEGIN-ENTRY-#710---
+id: 710
+date: 2026-11-29T21:57:07Z
+completed_at: 2026-11-27T00:00:23Z
+agent: claude-opus-5-5
+status: changed
+topics: history, continuity, protocol, multi-agent, gates
+commits: fix/history-entry-sequencing-20261126
+refs: tools/history/land.py,tools/history/pending.py,tools/history/verify_pending.py,tools/history/new_entry.py,AGENTS.md
+supersedes: 709
+tokens: 1199
+---
+History-entry sequencing fix (operator requirement 2026-11-26: entries must
+never collide; every change, addition, removal or manipulation is tracked;
+the entry is part of completing a job; numbering happens at merge).
+
+## Problem (verified before the change)
+
+- `tools/history/new_entry.py` put its lock in each worktree's own git
+  directory (by design, per its docstring), so the primary checkout and every
+  linked worktree held different locks (red proof:
+  `.seam/evidence/history-sequencing/red-lock-proof.log`).
+- Every closeout rewrote `HISTORY_INDEX.md`, both history stream files,
+  `.seam/cross_index.md` and renamed the cross-index archive file, so any two
+  branches that recorded entries conflicted even with correct numbering.
+
+## Change
+
+- `tools/history/pending.py` (new): a completed job records one uniquely
+  named, unnumbered pending entry under `.seam/history-pending/` with
+  `observed_at`/`completed_at`; no HISTORY.md or derived-file edits.
+- `tools/history/land.py` (new): run once before the PR. Under one lock in the
+  git common directory it first unlands this branch's own never-merged tail
+  back into pending files (atomic; references and derived files restored),
+  refuses with every pending entry kept until HEAD contains `origin/main`,
+  then numbers pending entries after main's latest in completion order (an
+  entry lands after the one it supersedes), resolves `#pending:<key>`
+  references in entry bodies, `refs`, and tracked Markdown (known keys only,
+  never HISTORY.md's existing bytes), rolls back completely on any error, and
+  runs the closeout chain. Re-landing renumbers `HISTORY#NNN`, ranges and
+  `refs`; bare `#NNN` is reported for review, not rewritten, because the repo
+  also uses `#NNN` for PRs and issues.
+- `tools/history/verify_pending.py` (new): fails on unlanded pending files,
+  unresolved pending references, a base HISTORY.md that is not a byte prefix,
+  non-contiguous new ids, or new entries without `completed_at`. Run by
+  required `repo-hygiene` (`.github/workflows/ci.yml`) and by the canonical
+  pre-push hook against the pushed commit (`--rev`).
+- `tools/history/new_entry.py`: lock in the git common directory
+  (`history_lock`, shared by every worktree). `tools/history/history_lib.py`:
+  `format_entry` writes optional `observed_at`/`completed_at`.
+  `tools/history/closeout.py`: records a pending entry (`--slug`,
+  `--observed-at`) instead of appending.
+- Docs: AGENTS.md Session End and Invariants, REPO_LEDGER stable decision,
+  CLAUDE.md, PROJECT_STATUS headline. The required regression line in
+  `repo-hygiene` now also runs `tests/audit/test_history_sequencing.py`;
+  `tests/audit/test_local_gates_match_ci.py` pin updated for it.
+
+## Verification
+
+- Tests written first: `tests/audit/test_history_sequencing.py`. Five witnessed
+  red/green cycles recorded in session state (red: the test file against a
+  `git archive HEAD` export of base code; green: the patched tree).
+  `pytest tests/audit/test_history_sequencing.py`: 51 passed.
+- Independent test verification by Fable (operator request), four rounds with
+  mutation testing. Round 1 found four blocking defects (duplicate numbers
+  across worktrees with a stuck loser, landing only once per branch, a
+  non-atomic land, the reference glob rewriting HISTORY.md) plus four
+  should-fix items and weak tests; round 2 found re-landing left
+  already-resolved references stale; round 3 found ranges, `refs` and bare
+  numbers unhandled and missing merge-first guidance; round 4 found the
+  renumber report lost on a failed chain. Each was fixed and covered by tests;
+  round 4 reported no blocking defect.
+- Full suite with external tests, Docker and `seam-pgvector` started for that
+  run only and both stopped afterwards (`pytest test_seam_all/
+  tools/history/test_history_tools.py tools/streams/ tests/`): exit 0, no
+  failures, no skips (log `full-suite-2.log` in the task evidence home). It
+  ran before the round-4 fixes, which touch only `land.py` and the sequencing
+  tests; those were re-run with the history, closeout and local-gate suites
+  afterwards, all passing. An earlier run without the database service failed
+  only on refused pgvector connections (environment), recorded as such.
+- `ruff check` clean on the changed files.
+
+## Bootstrap note
+
+HISTORY#709 on this branch was appended with the old tool before this change
+and has no `completed_at`. Landing this branch unlands it to a pending entry
+and re-lands it as #709 with `completed_at` from its original date. Only this
+never-merged branch copy changes; main stays append-only.
+
+## Known limits
+
+- Pre-push now refuses any push whose tree carries pending entries or is not
+  based on current main, including work-in-progress pushes (in this repo a
+  push is PR preparation).
+- Bare `#NNN` references to re-landed entries need human review from the
+  printed report.
+- An emergency direct change to main bypasses the one-active-PR assumption;
+  landing then refuses until the branch is updated.
+---END-ENTRY-#710---
+
+---BEGIN-ENTRY-#711---
+id: 711
+date: 2026-11-29T21:57:07Z
+completed_at: 2026-11-29T21:43:59Z
+agent: claude-opus-5-5
+status: changed
+topics: operator, protocol, history
+commits: fix/history-entry-sequencing-20261126
+refs: AGENTS.md
+supersedes: 710
+tokens: 170
+---
+Operator authority for this delivery, recorded before landing and push.
+
+The operator authorized push of branch fix/history-entry-sequencing-20261126 and protected merge of its PR on 2026-11-29, on the condition that all required checks pass ("Yes, it's okay to push fix/history-entry-sequencing-20261126 and do the protected merge of its PR, if all required checks pass").
+
+State at the time: origin/main `8163d7a` (unchanged since branch creation), branch head `d2abf68`, no open PRs, no other session using the history files. Sequence: land pending entries with `tools.history.land`, independent assurance on the landed commit, push, required CI on the exact head, independent release qualification, protected merge commit, exact-main `verify_merge`, cleanup.
+---END-ENTRY-#711---
+
+---BEGIN-ENTRY-#712---
+id: 712
+date: 2026-11-29T21:57:07Z
+completed_at: 2026-11-29T21:52:25Z
+agent: claude-opus-5-5
+status: changed
+topics: correction, history, continuity, verify
+commits: fix/history-entry-sequencing-20261126
+refs: tools/history/land.py,tests/audit/test_history_sequencing.py
+supersedes: 711
+tokens: 670
+---
+Correction and fix after independent assurance on `19c98ec` returned FAIL
+(reviewer `fable-independent-assurance-20261129a`; report kept in the task
+evidence home as `assurance-report-19c98ec.json`). Earlier entries are not
+edited; this entry supersedes HISTORY#711.
+
+## Defect found
+
+A pending entry that names an already-landed branch entry by number was not
+renumbered when the branch lost a race to main. `_unland` rewrote only the
+re-landed tail and tracked Markdown outside `.seam/`, so an existing
+`.seam/history-pending/` file with `supersedes: N`, `refs: HISTORY#N` or
+`HISTORY#N` in its body kept pointing at N after N moved, which would then
+name another PR's entry. The renumber report did not flag it and
+`verify_pending` could not detect it. This is the documented review-fix flow;
+this branch had the same shape (pending #710 superseding #709) and was correct
+only because main did not move.
+
+## Claims in HISTORY#710 corrected
+
+- "Re-landing renumbers `HISTORY#NNN`, ranges and `refs`" was true only for the
+  re-landed tail entries and tracked documents, not for other pending entries.
+  Fixed below.
+- "rolls back completely on any error" holds for the write phase. A refusal
+  after unlanding intentionally leaves the branch unlanded with every entry
+  kept as pending (the recovery path), and a failed closeout chain leaves the
+  landing in place with the `--resume-entry` instruction printed.
+- "not based on current main" in its known limits means that main's
+  HISTORY.md is not a byte prefix of the pushed tree's.
+
+## Fix
+
+`tools/history/land.py`: unlanding also rewrites existing pending files,
+mapping a numeric `supersedes` and `HISTORY#NNN` references (body, refs,
+ranges) that name a re-landed entry to `pending:<key>`, inside the same
+rollback. `HISTORY#N` immediately followed by letters is no longer read as an
+entry reference.
+
+## Verification
+
+- `pytest tests/audit/test_history_sequencing.py`: 53 passed. The two new
+  regression tests failed against the committed `19c98ec` implementation
+  (red run on a `git archive HEAD` export; 51 others passed there) and pass on
+  the fix; recorded as the sixth witnessed cycle.
+- History, closeout and local-gate suites rerun with the sequencing suite, all
+  passing; `ruff check` clean.
+
+## Assurance observations kept open (non-blocking)
+
+- `land` and the pre-push gate trust the local `<remote>/main` ref; a stale
+  ref weakens the local check. Required CI uses the real base. Run
+  `git fetch` before landing.
+- Red runs for cycles 2-5 used a base-code export, so most failures there were
+  missing modules, as #710 stated; cycle 6's red is against the previous
+  implementation.
+---END-ENTRY-#712---
+
+---BEGIN-ENTRY-#713---
+id: 713
+date: 2026-11-29T21:57:07Z
+completed_at: 2026-11-29T21:56:52Z
+agent: claude-opus-5-5
+status: changed
+topics: bugfix, history, verify
+commits: fix/history-entry-sequencing-20261126
+refs: tools/history/land.py,tools/history/pending.py
+supersedes: 712
+tokens: 376
+---
+Follow-up fix after independent assurance on `6d17297` returned PASS
+(reviewer `fable-independent-assurance-20261129b`; report kept in the task
+evidence home as `assurance-report-6d17297.json`) with one non-blocking
+observation, fixed here on the operator's full-fix rule. Supersedes HISTORY#712.
+
+## Observation fixed
+
+A hand-edited pending file with a zero-padded numeric `supersedes` (for
+example `003`) naming a re-landed entry was rewritten to `00pending:<key>`,
+because only the digit group was replaced, and landing then stopped with an
+uncaught `ValueError` instead of a `LandError`. Tool-written pending files
+always use the unpadded number and were not affected; no data was landed
+wrong.
+
+## Fix
+
+- `tools/history/land.py`: the whole `supersedes` value is replaced when it
+  names a re-landed entry.
+- `tools/history/pending.py`: `parse_pending` validates `supersedes` (`none`,
+  a number, or `pending:<key>`), so a malformed value is a `LandError`.
+
+## Verification
+
+- `pytest tests/audit/test_history_sequencing.py`: 55 passed. The two new
+  regression tests failed against the committed `6d17297` implementation
+  (53 others passed there) and pass on the fix; recorded as the seventh
+  witnessed cycle. History, closeout and local-gate suites rerun, all passing;
+  `ruff check` clean.
+- The same review noted the `6d17297` commit message says #712 corrects "two"
+  claims in #710; #712 lists three clarifications. Recorded here; commit
+  messages are not rewritten.
+---END-ENTRY-#713---

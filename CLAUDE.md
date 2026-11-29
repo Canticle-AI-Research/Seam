@@ -9,8 +9,8 @@ Claude must follow the SEAM temporal chain:
 - Read `AGENTS.md`, `PROJECT_STATUS.md`, `REPO_LEDGER.md`, `HISTORY_INDEX.md`, and `docs/CODE_LAYOUT.md` before changing repo state.
 - Read `docs/DATA_ROUTING.md` when the task touches history, ledgers, maintenance records, routing, context budget, or auditability.
 - Use `python -m tools.history.build_context_pack --route <route>` for task-specific history instead of loading all of `HISTORY.md` when a route exists.
-- After any repo state change, append a `HISTORY.md` entry with the exact files changed, success/failure facts, verification performed, and unresolved next step if any.
-- Rebuild `HISTORY_INDEX.md`, verify integrity, write a snapshot, and run `python -m tools.history.verify_continuity`.
+- After any repo state change, record a HISTORY entry with the exact files changed, success/failure facts, verification performed, and unresolved next step if any: `python -m tools.history.closeout ... --slug <name>` writes a pending entry; land pending entries with `python -m tools.history.land` before the PR (AGENTS.md Session End).
+- Landing rebuilds `HISTORY_INDEX.md`, writes a snapshot, and runs the continuity gates.
 - Run `python -m tools.history.verify_routing` after changing route classifications, route ledgers, or route-aware context behavior.
 - Update `REPO_LEDGER.md` when the change affects stable repo policy, architecture, active/archive routing, runtime safety rules, durable operator workflows, or multi-agent protocol.
 - Update `PROJECT_STATUS.md` when the current operating state or active focus changes.

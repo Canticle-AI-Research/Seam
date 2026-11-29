@@ -267,6 +267,20 @@ jobs:
       # `test-and-benchmark` job, so the machinery the whole status surface
       # rests on was the part that was optional. They are sub-second; a
       # required check is where they belong.
+      - name: Verify SEAM history is landed, append-only and contiguous
+        # HISTORY#709: no unlanded .seam/history-pending/ entries, base
+        # HISTORY.md is a byte prefix of this tree, new ids continue from base.
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            git fetch --no-tags --depth=1 origin main
+            BASE_SHA=$(git rev-parse FETCH_HEAD)
+          else
+            git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          fi
+          python -m tools.history.verify_pending --base "$BASE_SHA"
+
       - name: Verify SEAM history integrity
         run: python -m tools.history.verify_integrity
 
@@ -286,7 +300,7 @@ jobs:
         run: python -m tools.docs.sync_references --check
 
       - name: Verify documentation safeguard regressions and gate parity
-        run: python -m pytest tools/docs/test_sync_references.py tests/audit/test_local_gates_match_ci.py tests/audit/test_history_closeout.py -q
+        run: python -m pytest tools/docs/test_sync_references.py tests/audit/test_local_gates_match_ci.py tests/audit/test_history_closeout.py tests/audit/test_history_sequencing.py -q
 
       - name: Verify Suite license manifest matches source
         run: python -m tools.release.verify_suite_manifest

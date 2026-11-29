@@ -44,6 +44,17 @@ bounded task-specific reading; do not maintain a competing sequence here.
 
 ## Stable Decisions
 
+- **History-entry sequencing (2026-11-26).** Work never writes numbered
+  HISTORY entries or derived history artifacts. Each completed job records one
+  uniquely named pending entry under `.seam/history-pending/`; files from any
+  number of worktrees or branches never conflict. `tools.history.land`, run
+  once before the PR from a branch containing main, numbers them after main's
+  latest under one lock in the git common directory (shared by every
+  worktree), records `observed_at`/`completed_at` beside the landing `date`,
+  resolves `pending:<key>` references, and runs the closeout chain. With one
+  active PR, landing order equals merge order. Required `repo-hygiene` and the
+  canonical pre-push hook run `tools.history.verify_pending` (no unlanded
+  entries; base HISTORY.md a byte prefix; contiguous ids). See HISTORY#709.
 - **Closeout-queue retirement (2026-11-25).** A SessionEnd request that can
   never be qualified, or a qualified receipt whose superseded requests were
   lost, leaves admission only through the operator-authorized, admission-only

@@ -15,6 +15,7 @@ Or with body from stdin:
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as _dt
 import os
 import sys
@@ -35,20 +36,37 @@ from tools.history.rebuild_index import rebuild
 _PROCESS_LOCK = threading.Lock()
 
 
-def history_lock_path() -> Path:
-    """Resolve the advisory lock path, keeping it out of the working tree.
+def _common_git_dir(git_dir: Path) -> Path:
+    """Follow a linked worktree's ``commondir`` pointer to the shared git dir."""
+    pointer = git_dir / "commondir"
+    if pointer.is_file():
+        try:
+            target = Path(pointer.read_text(encoding="utf-8").strip())
+        except OSError:
+            return git_dir
+        if not target.is_absolute():
+            target = (git_dir / target).resolve()
+        if target.is_dir():
+            return target
+    return git_dir
+
+
+def history_lock_path(repo_root: Path | None = None) -> Path:
+    """Resolve the advisory lock path: one lock for every checkout of the repo.
 
     ``<repo>/.git`` is a directory in an ordinary clone but a *file* in a linked
     worktree, where it contains ``gitdir: <path>``. Testing ``is_dir()`` alone
-    therefore fell through to ``HISTORY_INDEX.md.lock`` beside the index -- an
+    once fell through to ``HISTORY_INDEX.md.lock`` beside the index -- an
     untracked file inside the working tree that ``git add -A`` sweeps straight
-    into the commit. Multi-agent sessions in this repo run from worktrees
-    routinely, so that fallback was the common path, not the rare one.
+    into the commit.
 
-    The per-worktree git directory is the right home: it matches HISTORY.md
-    being per-worktree, and it is never part of any working tree.
+    The lock lives in the git *common* directory, shared by the primary
+    checkout and every linked worktree (operator rule 2026-11-26, HISTORY#709).
+    It was previously per-worktree, so sessions in different worktrees never
+    excluded each other and history entries collided.
     """
-    git_path = INDEX_PATH.parent / ".git"
+    root = Path(repo_root) if repo_root is not None else INDEX_PATH.parent
+    git_path = root / ".git"
     if git_path.is_dir():
         return git_path / "seam-history.lock"
     if git_path.is_file():
@@ -59,21 +77,31 @@ def history_lock_path() -> Path:
         if pointer.startswith("gitdir:"):
             git_dir = Path(pointer.split(":", 1)[1].strip())
             if not git_dir.is_absolute():
-                git_dir = (INDEX_PATH.parent / git_dir).resolve()
+                git_dir = (root / git_dir).resolve()
             if git_dir.is_dir():
-                return git_dir / "seam-history.lock"
+                return _common_git_dir(git_dir) / "seam-history.lock"
     # Last resort for a non-git checkout. Still inside the tree, but there is
     # no git directory to hide it in.
-    return INDEX_PATH.with_name(f"{INDEX_PATH.name}.lock")
+    return root / f"{INDEX_PATH.name}.lock"
 
 
-def _acquire_history_lock():
+@contextlib.contextmanager
+def history_lock(repo_root: Path | None = None):
+    """Hold the shared history lock for a whole append/landing sequence."""
+    _fd, release = _acquire_history_lock(repo_root)
+    try:
+        yield
+    finally:
+        release()
+
+
+def _acquire_history_lock(repo_root: Path | None = None):
     """Acquire an exclusive advisory lock for HISTORY.md/HISTORY_INDEX.md updates.
 
     Returns a (lock_fd, release_fn) pair. Callers must invoke release_fn in a
     ``finally`` block.
     """
-    lock_path = history_lock_path()
+    lock_path = history_lock_path(repo_root)
     fd = -1
     try:
         fd = os.open(str(lock_path), os.O_RDWR | os.O_CREAT)

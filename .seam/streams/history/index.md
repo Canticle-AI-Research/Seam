@@ -1,8 +1,8 @@
 # History Index
 
-total_entries: 708
-total_tokens: ~367580
-latest_id: 708
+total_entries: 713
+total_tokens: ~371118
+latest_id: 713
 source: HISTORY.md
 schema: v1
 compact: true
@@ -11,6 +11,11 @@ compact: true
 
 | id | date | status | hash | topics | supersedes |
 |---|---|---|---|---|---|
+| 713 | 2026-11-29 | changed | b8d0efa156727fb7 | bugfix,history,verify | 712 |
+| 712 | 2026-11-29 | changed | 239eb6fd17473d97 | correction,history,continuity,verify | 711 |
+| 711 | 2026-11-29 | changed | 702011b15b163760 | operator,protocol,history | 710 |
+| 710 | 2026-11-29 | changed | ee867cff179fa7dd | history,continuity,protocol,multi-agent,+ | 709 |
+| 709 | 2026-11-29 | changed | 9b84a90483ac3ac6 | continuity,verify,history,worktree,+ | 708 |
 | 708 | 2026-11-26 | changed | 43c92a8dc2d76ae3 | correction,docker,pgvector,continuity,+ | 707 |
 | 707 | 2026-11-26 | changed | 46330af965ba40d4 | docker,pgvector,operator,protocol,+ | 706 |
 | 706 | 2026-11-26 | changed | 7694bda271f194c8 | correction,continuity,verify,operator,+ | 705 |
@@ -750,7 +755,7 @@ compact: true
 - branding: count=3 latest=#566, #565, #564
 - budget: count=1 latest=#320
 - bug: count=1 latest=#303
-- bugfix: count=89 latest=#701, #694, #679, #668, #629
+- bugfix: count=90 latest=#713, #701, #694, #679, #668
 - build: count=2 latest=#413, #408
 - bundle: count=12 latest=#515, #490, #489, #488, #487
 - busl: count=4 latest=#485, #482, #477, #474
@@ -785,12 +790,12 @@ compact: true
 - consolidation: count=2 latest=#501, #306
 - context: count=4 latest=#626, #316, #315, #314
 - context-budget: count=1 latest=#328
-- continuity: count=126 latest=#708, #707, #706, #705, #704
+- continuity: count=129 latest=#712, #710, #709, #708, #707
 - contract: count=2 latest=#305, #303
 - conversation: count=1 latest=#311
 - core: count=1 latest=#328
 - coreference: count=3 latest=#358, #323, #321
-- correction: count=39 latest=#708, #706, #704, #703, #693
+- correction: count=40 latest=#712, #708, #706, #704, #703
 - correctness: count=1 latest=#368
 - cosine: count=1 latest=#363
 - cost: count=3 latest=#428, #425, #366
@@ -841,7 +846,7 @@ compact: true
 - floor: count=1 latest=#308
 - fusion: count=5 latest=#607, #606, #510, #509, #508
 - g3: count=2 latest=#492, #491
-- gates: count=24 latest=#705, #703, #702, #685, #672
+- gates: count=25 latest=#710, #705, #703, #702, #685
 - generalization: count=1 latest=#297
 - generation: count=1 latest=#365
 - ghost: count=2 latest=#609, #608
@@ -860,7 +865,7 @@ compact: true
 - harden: count=12 latest=#619, #618, #617, #616, #594
 - hardening: count=1 latest=#268
 - harness: count=5 latest=#395, #394, #393, #333, #303
-- history: count=330 latest=#684, #673, #672, #632, #631
+- history: count=335 latest=#713, #712, #711, #710, #709
 - holdout: count=5 latest=#302, #152, #093, #092, #036
 - holographic: count=1 latest=#288
 - hooks: count=1 latest=#561
@@ -916,7 +921,7 @@ compact: true
 - model-selection: count=1 latest=#368
 - models: count=4 latest=#646, #450, #403, #182
 - modes: count=1 latest=#542
-- multi-agent: count=30 latest=#623, #622, #620, #619, #618
+- multi-agent: count=31 latest=#710, #623, #622, #620, #619
 - multihop: count=3 latest=#321, #319, #318
 - namespaces: count=1 latest=#407
 - naming: count=8 latest=#642, #635, #634, #484, #033
@@ -931,7 +936,7 @@ compact: true
 - openai: count=1 latest=#327
 - openclaw: count=1 latest=#407
 - operations: count=3 latest=#533, #532, #507
-- operator: count=20 latest=#707, #706, #705, #703, #702
+- operator: count=21 latest=#711, #707, #706, #705, #703
 - ops: count=4 latest=#428, #426, #425, #424
 - pack: count=13 latest=#623, #496, #460, #450, #448
 - packaging: count=10 latest=#501, #486, #485, #484, #483
@@ -944,7 +949,7 @@ compact: true
 - performance: count=4 latest=#447, #364, #363, #362
 - persist: count=39 latest=#622, #571, #547, #530, #529
 - pgvector: count=43 latest=#708, #707, #705, #673, #672
-- plan: count=27 latest=#673, #672, #645, #634, #620
+- plan: count=28 latest=#709, #673, #672, #645, #634
 - planner: count=1 latest=#288
 - planning: count=1 latest=#407
 - positioning: count=1 latest=#538
@@ -960,7 +965,7 @@ compact: true
 - prompt: count=4 latest=#382, #365, #345, #340
 - proof: count=1 latest=#410
 - proposer: count=1 latest=#291
-- protocol: count=138 latest=#707, #703, #702, #700, #699
+- protocol: count=140 latest=#711, #710, #707, #703, #702
 - protocol/context: count=1 latest=#671
 - prov: count=1 latest=#316
 - provenance: count=38 latest=#673, #672, #655, #654, #653
@@ -1059,7 +1064,7 @@ compact: true
 - unify: count=1 latest=#311
 - vector: count=40 latest=#672, #640, #623, #622, #533
 - vector-adapters: count=1 latest=#359
-- verify: count=503 latest=#708, #706, #705, #704, #703
+- verify: count=506 latest=#713, #712, #709, #708, #706
 - vulnerability: count=1 latest=#296
 - wandr: count=2 latest=#512, #505
 - webui: count=13 latest=#571, #545, #544, #543, #404
@@ -1068,7 +1073,7 @@ compact: true
 - workflow-permissions: count=1 latest=#298
 - workflows: count=1 latest=#501
 - workspace: count=1 latest=#461
-- worktree: count=23 latest=#705, #704, #703, #699, #698
+- worktree: count=24 latest=#709, #705, #704, #703, #699
 - wsl2: count=1 latest=#021
 - xfail: count=1 latest=#303
 - zep: count=1 latest=#384
@@ -1076,7 +1081,7 @@ compact: true
 ## status rollup
 
 - roots: 90
-- changed: 93
+- changed: 98
 - done: 542
 - in-progress: 51
 - planned: 22

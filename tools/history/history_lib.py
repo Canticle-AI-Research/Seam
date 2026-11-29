@@ -191,17 +191,30 @@ def format_entry(
     supersedes: str,
     tokens: int,
     body: str,
+    observed_at: str | None = None,
+    completed_at: str | None = None,
 ) -> str:
-    """Format an entry as a string suitable for appending to HISTORY.md."""
+    """Format an entry as a string suitable for appending to HISTORY.md.
+
+    ``date`` is when the entry landed in the log (number order). The optional
+    ``observed_at``/``completed_at`` record when the work actually happened,
+    which may be earlier than entries that landed before it (HISTORY#709).
+    """
     if status not in VALID_STATUS:
         raise ValueError(f"Invalid status '{status}'. Must be one of {VALID_STATUS}")
     id_str = f"{id:03d}"
     topics_str = ", ".join(topics)
     body_trimmed = body.rstrip("\n")
+    timing = ""
+    if observed_at:
+        timing += f"observed_at: {observed_at}\n"
+    if completed_at:
+        timing += f"completed_at: {completed_at}\n"
     return (
         f"---BEGIN-ENTRY-#{id_str}---\n"
         f"id: {id_str}\n"
         f"date: {date}\n"
+        f"{timing}"
         f"agent: {agent}\n"
         f"status: {status}\n"
         f"topics: {topics_str}\n"
