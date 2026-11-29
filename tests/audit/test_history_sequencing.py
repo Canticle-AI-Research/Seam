@@ -922,3 +922,32 @@ def test_range_end_without_hash_is_renumbered_on_relanding(repo: Path) -> None:
     assert _land(repo) == [3, 4]
     body = history_lib.parse_entries((repo / "HISTORY.md").read_bytes())[3].body
     assert body == "range HISTORY#003-#004"
+
+
+# --- final assurance finding --------------------------------------------------
+
+
+def test_relanding_renumbers_pending_entries_that_name_a_landed_entry_by_number(
+    repo: Path,
+) -> None:
+    from tools.history.pending import write_pending
+
+    _git(repo, "checkout", "-q", "-b", "work")
+    write_pending(repo, slug="a", **_pending_kwargs(body="work"))
+    assert _land(repo) == [3]
+    _commit_all(repo, "landed a")
+    write_pending(repo, slug="fix", **_pending_kwargs(
+        supersedes="3", refs="HISTORY#003", body="review fix of HISTORY#003"))
+    _lose_a_race(repo)
+    assert _land(repo) == [4, 5]
+    entries = history_lib.parse_entries((repo / "HISTORY.md").read_bytes())
+    fix = entries[4]
+    assert (fix.supersedes, fix.refs, fix.body) == ("004", "HISTORY#004", "review fix of HISTORY#004")
+
+
+def test_history_reference_followed_by_letters_is_not_treated_as_an_entry(repo: Path) -> None:
+    with (repo / "HISTORY.md").open("a") as handle:
+        handle.write("\n" + _entry(3, "see HISTORY#3abc and HISTORY#003"))
+    assert _land(repo) == [3]
+    body = history_lib.parse_entries((repo / "HISTORY.md").read_bytes())[2].body
+    assert body == "see HISTORY#3abc and HISTORY#003"

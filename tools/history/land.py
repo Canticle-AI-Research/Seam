@@ -50,6 +50,7 @@ from tools.history.pending import (
     PendingError,
     list_pending,
     new_key,
+    pending_dir,
     write_pending,
 )
 from tools.history.rebuild_index import rebuild
@@ -131,8 +132,9 @@ def _parse(data: bytes, where: str) -> list[Entry]:
         ) from exc
 
 
-TAIL_REF = re.compile(rb"HISTORY#(\d+)(?!\d)(?:-(#?)(\d+)(?!\d))?")
+TAIL_REF = re.compile(rb"HISTORY#(\d+)(?![\w])(?:-(#?)(\d+)(?![\w]))?")
 RELANDED_KEY = re.compile(r"^\d{8}T\d{6}Z-relanded-(\d+)-")
+SUPERSEDES_LINE = re.compile(rb"(?m)^supersedes: #?0*(\d+)\r?$")
 BARE_REF = "(?<![#\\w-])#0*{id}(?!\\d)"
 
 
@@ -218,6 +220,16 @@ def _unland(repo_root: Path, old_base: str) -> tuple[list[Path], dict[int, str]]
         updated = _unresolve_bytes(original, keys)
         if updated != original:
             doc_updates[path] = (original, updated)
+    pending_updates: dict[Path, tuple[bytes, bytes]] = {}
+    for existing in sorted(pending_dir(repo_root).glob("*.md")) if pending_dir(repo_root).is_dir() else []:
+        original = existing.read_bytes()
+        updated = _unresolve_bytes(original, keys)
+        match = SUPERSEDES_LINE.search(updated)
+        if match and int(match.group(1)) in keys:
+            updated = (updated[: match.start(1)] + f"pending:{keys[int(match.group(1))]}".encode()
+                       + updated[match.end(1):])
+        if updated != original:
+            pending_updates[existing] = (original, updated)
     saved = _snapshot_derived(repo_root)
     written: list[Path] = []
     try:
@@ -244,11 +256,15 @@ def _unland(repo_root: Path, old_base: str) -> tuple[list[Path], dict[int, str]]
             ))
         for path, (_original, updated) in doc_updates.items():
             path.write_bytes(updated)
+        for path, (_original, updated) in pending_updates.items():
+            path.write_bytes(updated)
         _restore_derived(repo_root, old_base)
     except Exception as exc:
         for path in written:
             path.unlink(missing_ok=True)
         for path, (original, _updated) in doc_updates.items():
+            path.write_bytes(original)
+        for path, (original, _updated) in pending_updates.items():
             path.write_bytes(original)
         _restore_snapshot(repo_root, saved)
         raise LandError(f"could not unland the branch tail (no change kept): {exc}") from exc
