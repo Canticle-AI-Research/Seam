@@ -23400,7 +23400,7 @@ review.
 
 ---BEGIN-ENTRY-#709---
 id: 709
-date: 2026-11-29T21:52:57Z
+date: 2026-11-29T21:57:07Z
 completed_at: 2026-11-26T23:07:03Z
 agent: claude-opus-5-5
 status: changed
@@ -23484,7 +23484,7 @@ the three `verify_merge` gaps (#705); SEAM Doctor review.
 
 ---BEGIN-ENTRY-#710---
 id: 710
-date: 2026-11-29T21:52:57Z
+date: 2026-11-29T21:57:07Z
 completed_at: 2026-11-27T00:00:23Z
 agent: claude-opus-5-5
 status: changed
@@ -23584,7 +23584,7 @@ never-merged branch copy changes; main stays append-only.
 
 ---BEGIN-ENTRY-#711---
 id: 711
-date: 2026-11-29T21:52:57Z
+date: 2026-11-29T21:57:07Z
 completed_at: 2026-11-29T21:43:59Z
 agent: claude-opus-5-5
 status: changed
@@ -23603,7 +23603,7 @@ State at the time: origin/main `8163d7a` (unchanged since branch creation), bran
 
 ---BEGIN-ENTRY-#712---
 id: 712
-date: 2026-11-29T21:52:57Z
+date: 2026-11-29T21:57:07Z
 completed_at: 2026-11-29T21:52:25Z
 agent: claude-opus-5-5
 status: changed
@@ -23668,3 +23668,48 @@ entry reference.
   missing modules, as #710 stated; cycle 6's red is against the previous
   implementation.
 ---END-ENTRY-#712---
+
+---BEGIN-ENTRY-#713---
+id: 713
+date: 2026-11-29T21:57:07Z
+completed_at: 2026-11-29T21:56:52Z
+agent: claude-opus-5-5
+status: changed
+topics: bugfix, history, verify
+commits: fix/history-entry-sequencing-20261126
+refs: tools/history/land.py,tools/history/pending.py
+supersedes: 712
+tokens: 376
+---
+Follow-up fix after independent assurance on `6d17297` returned PASS
+(reviewer `fable-independent-assurance-20261129b`; report kept in the task
+evidence home as `assurance-report-6d17297.json`) with one non-blocking
+observation, fixed here on the operator's full-fix rule. Supersedes HISTORY#712.
+
+## Observation fixed
+
+A hand-edited pending file with a zero-padded numeric `supersedes` (for
+example `003`) naming a re-landed entry was rewritten to `00pending:<key>`,
+because only the digit group was replaced, and landing then stopped with an
+uncaught `ValueError` instead of a `LandError`. Tool-written pending files
+always use the unpadded number and were not affected; no data was landed
+wrong.
+
+## Fix
+
+- `tools/history/land.py`: the whole `supersedes` value is replaced when it
+  names a re-landed entry.
+- `tools/history/pending.py`: `parse_pending` validates `supersedes` (`none`,
+  a number, or `pending:<key>`), so a malformed value is a `LandError`.
+
+## Verification
+
+- `pytest tests/audit/test_history_sequencing.py`: 55 passed. The two new
+  regression tests failed against the committed `6d17297` implementation
+  (53 others passed there) and pass on the fix; recorded as the seventh
+  witnessed cycle. History, closeout and local-gate suites rerun, all passing;
+  `ruff check` clean.
+- The same review noted the `6d17297` commit message says #712 corrects "two"
+  claims in #710; #712 lists three clarifications. Recorded here; commit
+  messages are not rewritten.
+---END-ENTRY-#713---

@@ -1,8 +1,8 @@
 # History Index
 
-total_entries: 712
-total_tokens: ~370742
-latest_id: 712
+total_entries: 713
+total_tokens: ~371118
+latest_id: 713
 source: HISTORY.md
 schema: v1
 compact: true
@@ -11,10 +11,11 @@ compact: true
 
 | id | date | status | hash | topics | supersedes |
 |---|---|---|---|---|---|
-| 712 | 2026-11-29 | changed | ee6c07f487e8dbb7 | correction,history,continuity,verify | 711 |
-| 711 | 2026-11-29 | changed | 4f21b1bcef8e5594 | operator,protocol,history | 710 |
-| 710 | 2026-11-29 | changed | 9a26cd555bddb179 | history,continuity,protocol,multi-agent,+ | 709 |
-| 709 | 2026-11-29 | changed | 448571b948e0b9e2 | continuity,verify,history,worktree,+ | 708 |
+| 713 | 2026-11-29 | changed | b8d0efa156727fb7 | bugfix,history,verify | 712 |
+| 712 | 2026-11-29 | changed | 239eb6fd17473d97 | correction,history,continuity,verify | 711 |
+| 711 | 2026-11-29 | changed | 702011b15b163760 | operator,protocol,history | 710 |
+| 710 | 2026-11-29 | changed | ee867cff179fa7dd | history,continuity,protocol,multi-agent,+ | 709 |
+| 709 | 2026-11-29 | changed | 9b84a90483ac3ac6 | continuity,verify,history,worktree,+ | 708 |
 | 708 | 2026-11-26 | changed | 43c92a8dc2d76ae3 | correction,docker,pgvector,continuity,+ | 707 |
 | 707 | 2026-11-26 | changed | 46330af965ba40d4 | docker,pgvector,operator,protocol,+ | 706 |
 | 706 | 2026-11-26 | changed | 7694bda271f194c8 | correction,continuity,verify,operator,+ | 705 |
@@ -754,7 +755,7 @@ compact: true
 - branding: count=3 latest=#566, #565, #564
 - budget: count=1 latest=#320
 - bug: count=1 latest=#303
-- bugfix: count=89 latest=#701, #694, #679, #668, #629
+- bugfix: count=90 latest=#713, #701, #694, #679, #668
 - build: count=2 latest=#413, #408
 - bundle: count=12 latest=#515, #490, #489, #488, #487
 - busl: count=4 latest=#485, #482, #477, #474
@@ -864,7 +865,7 @@ compact: true
 - harden: count=12 latest=#619, #618, #617, #616, #594
 - hardening: count=1 latest=#268
 - harness: count=5 latest=#395, #394, #393, #333, #303
-- history: count=334 latest=#712, #711, #710, #709, #684
+- history: count=335 latest=#713, #712, #711, #710, #709
 - holdout: count=5 latest=#302, #152, #093, #092, #036
 - holographic: count=1 latest=#288
 - hooks: count=1 latest=#561
@@ -1063,7 +1064,7 @@ compact: true
 - unify: count=1 latest=#311
 - vector: count=40 latest=#672, #640, #623, #622, #533
 - vector-adapters: count=1 latest=#359
-- verify: count=505 latest=#712, #709, #708, #706, #705
+- verify: count=506 latest=#713, #712, #709, #708, #706
 - vulnerability: count=1 latest=#296
 - wandr: count=2 latest=#512, #505
 - webui: count=13 latest=#571, #545, #544, #543, #404
@@ -1080,7 +1081,7 @@ compact: true
 ## status rollup
 
 - roots: 90
-- changed: 97
+- changed: 98
 - done: 542
 - in-progress: 51
 - planned: 22
