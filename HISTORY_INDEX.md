@@ -1,8 +1,8 @@
 # History Index
 
-total_entries: 709
-total_tokens: ~368703
-latest_id: 709
+total_entries: 711
+total_tokens: ~370072
+latest_id: 711
 source: HISTORY.md
 schema: v1
 compact: true
@@ -11,7 +11,9 @@ compact: true
 
 | id | date | status | hash | topics | supersedes |
 |---|---|---|---|---|---|
-| 709 | 2026-11-26 | changed | 2527de759fcb5c8a | continuity,verify,history,worktree,+ | 708 |
+| 711 | 2026-11-29 | changed | c9c61281794e7246 | operator,protocol,history | 710 |
+| 710 | 2026-11-29 | changed | 7551d37f9f71f8a4 | history,continuity,protocol,multi-agent,+ | 709 |
+| 709 | 2026-11-29 | changed | b2e7f49bec6f1765 | continuity,verify,history,worktree,+ | 708 |
 | 708 | 2026-11-26 | changed | 43c92a8dc2d76ae3 | correction,docker,pgvector,continuity,+ | 707 |
 | 707 | 2026-11-26 | changed | 46330af965ba40d4 | docker,pgvector,operator,protocol,+ | 706 |
 | 706 | 2026-11-26 | changed | 7694bda271f194c8 | correction,continuity,verify,operator,+ | 705 |
@@ -786,7 +788,7 @@ compact: true
 - consolidation: count=2 latest=#501, #306
 - context: count=4 latest=#626, #316, #315, #314
 - context-budget: count=1 latest=#328
-- continuity: count=127 latest=#709, #708, #707, #706, #705
+- continuity: count=128 latest=#710, #709, #708, #707, #706
 - contract: count=2 latest=#305, #303
 - conversation: count=1 latest=#311
 - core: count=1 latest=#328
@@ -842,7 +844,7 @@ compact: true
 - floor: count=1 latest=#308
 - fusion: count=5 latest=#607, #606, #510, #509, #508
 - g3: count=2 latest=#492, #491
-- gates: count=24 latest=#705, #703, #702, #685, #672
+- gates: count=25 latest=#710, #705, #703, #702, #685
 - generalization: count=1 latest=#297
 - generation: count=1 latest=#365
 - ghost: count=2 latest=#609, #608
@@ -861,7 +863,7 @@ compact: true
 - harden: count=12 latest=#619, #618, #617, #616, #594
 - hardening: count=1 latest=#268
 - harness: count=5 latest=#395, #394, #393, #333, #303
-- history: count=331 latest=#709, #684, #673, #672, #632
+- history: count=333 latest=#711, #710, #709, #684, #673
 - holdout: count=5 latest=#302, #152, #093, #092, #036
 - holographic: count=1 latest=#288
 - hooks: count=1 latest=#561
@@ -917,7 +919,7 @@ compact: true
 - model-selection: count=1 latest=#368
 - models: count=4 latest=#646, #450, #403, #182
 - modes: count=1 latest=#542
-- multi-agent: count=30 latest=#623, #622, #620, #619, #618
+- multi-agent: count=31 latest=#710, #623, #622, #620, #619
 - multihop: count=3 latest=#321, #319, #318
 - namespaces: count=1 latest=#407
 - naming: count=8 latest=#642, #635, #634, #484, #033
@@ -932,7 +934,7 @@ compact: true
 - openai: count=1 latest=#327
 - openclaw: count=1 latest=#407
 - operations: count=3 latest=#533, #532, #507
-- operator: count=20 latest=#707, #706, #705, #703, #702
+- operator: count=21 latest=#711, #707, #706, #705, #703
 - ops: count=4 latest=#428, #426, #425, #424
 - pack: count=13 latest=#623, #496, #460, #450, #448
 - packaging: count=10 latest=#501, #486, #485, #484, #483
@@ -961,7 +963,7 @@ compact: true
 - prompt: count=4 latest=#382, #365, #345, #340
 - proof: count=1 latest=#410
 - proposer: count=1 latest=#291
-- protocol: count=138 latest=#707, #703, #702, #700, #699
+- protocol: count=140 latest=#711, #710, #707, #703, #702
 - protocol/context: count=1 latest=#671
 - prov: count=1 latest=#316
 - provenance: count=38 latest=#673, #672, #655, #654, #653
@@ -1077,7 +1079,7 @@ compact: true
 ## status rollup
 
 - roots: 90
-- changed: 94
+- changed: 96
 - done: 542
 - in-progress: 51
 - planned: 22
