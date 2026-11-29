@@ -2,14 +2,13 @@
 
 schema: seam-cross-index/v1
 source: streams/*/log.md (derived; do not hand-edit)
-total_events: 777
+total_events: 778
 hot_zone_max: 200
 archive_pattern: cross_index_archive/<lo>-<hi>.cross.md
 
 ## Hot Zone (latest 200 events, oldest first)
 | utc | stream:id:hash | kind | event | topics | refs |
 |---|---|---|---|---|---|
-| 2026-08-01T12:29:04Z | history:515:6060ff3a | session-event | done | security, audit, bugfix, bundle, verify, test, history, s... | seam_runtime/ui/logo.py,test_seam_all/test_artifact_hygiene.py,tools/relation... |
 | 2026-08-01T13:51:35Z | history:516:6579b20f | session-event | changed | ci, bugfix, security, huggingface, benchmark, verify, his... | .github/workflows/ci.yml,tests/audit/test_locomo_adapter_real_embedding.py,PR... |
 | 2026-08-01T14:03:59Z | history:517:533dac16 | session-event | changed | ci, bugfix, huggingface, benchmark, verify, history, streams | .github/workflows/ci.yml,tests/audit/test_locomo_adapter_real_embedding.py,PR... |
 | 2026-08-01T14:23:53Z | history:518:838eb489 | session-event | changed | ci, bugfix, huggingface, benchmark, verify, history, streams | .github/workflows/ci.yml,tests/audit/test_locomo_adapter_real_embedding.py,PR... |
@@ -206,13 +205,14 @@ archive_pattern: cross_index_archive/<lo>-<hi>.cross.md
 | 2026-11-26T15:14:39Z | history:706:7694bda2 | session-event | changed | correction, continuity, verify, operator, docker | HISTORY.md,REPO_LEDGER.md,docs/PR_LIFECYCLE.md,docs/SOP_SEAM_CODEX_WORKFLOW.md |
 | 2026-11-26T15:17:11Z | history:707:46330af9 | session-event | changed | docker, pgvector, operator, protocol, continuity | REPO_LEDGER.md,scripts/run_real_adapters_guarded.ps1,docker-compose.yaml,docs... |
 | 2026-11-26T15:22:24Z | history:708:43c92a8d | session-event | changed | correction, docker, pgvector, continuity, verify | scripts/run_real_adapters_guarded.ps1,docker-compose.yaml,REPO_LEDGER.md,docs... |
-| 2026-11-29T21:44:09Z | history:709:b2e7f49b | session-event | changed | continuity, verify, history, worktree, plan | HISTORY.md,tools/history/new_entry.py,tools/history/closeout.py |
-| 2026-11-29T21:44:09Z | history:710:7551d37f | session-event | changed | history, continuity, protocol, multi-agent, gates | tools/history/land.py,tools/history/pending.py,tools/history/verify_pending.p... |
-| 2026-11-29T21:44:09Z | history:711:c9c61281 | session-event | changed | operator, protocol, history | AGENTS.md |
+| 2026-11-29T21:52:57Z | history:709:448571b9 | session-event | changed | continuity, verify, history, worktree, plan | HISTORY.md,tools/history/new_entry.py,tools/history/closeout.py |
+| 2026-11-29T21:52:57Z | history:710:9a26cd55 | session-event | changed | history, continuity, protocol, multi-agent, gates | tools/history/land.py,tools/history/pending.py,tools/history/verify_pending.p... |
+| 2026-11-29T21:52:57Z | history:711:4f21b1bc | session-event | changed | operator, protocol, history | AGENTS.md |
+| 2026-11-29T21:52:57Z | history:712:ee6c07f4 | session-event | changed | correction, history, continuity, verify | tools/history/land.py,tests/audit/test_history_sequencing.py |
 
 
 ## Archive Pointers
 
 | chunk | utc_range | event_count | streams | top_topics |
 |---|---|---|---|---|
-| 0001-0577.cross.md | 2026-04-15T00:00:00Z..2026-08-01T11:56:23Z | 577 | (multi) | (multi) |
+| 0001-0578.cross.md | 2026-04-15T00:00:00Z..2026-08-01T12:29:04Z | 578 | (multi) | (multi) |
