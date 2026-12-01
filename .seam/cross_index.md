@@ -2,17 +2,13 @@
 
 schema: seam-cross-index/v1
 source: streams/*/log.md (derived; do not hand-edit)
-total_events: 779
+total_events: 783
 hot_zone_max: 200
 archive_pattern: cross_index_archive/<lo>-<hi>.cross.md
 
 ## Hot Zone (latest 200 events, oldest first)
 | utc | stream:id:hash | kind | event | topics | refs |
 |---|---|---|---|---|---|
-| 2026-08-01T14:03:59Z | history:517:533dac16 | session-event | changed | ci, bugfix, huggingface, benchmark, verify, history, streams | .github/workflows/ci.yml,tests/audit/test_locomo_adapter_real_embedding.py,PR... |
-| 2026-08-01T14:23:53Z | history:518:838eb489 | session-event | changed | ci, bugfix, huggingface, benchmark, verify, history, streams | .github/workflows/ci.yml,tests/audit/test_locomo_adapter_real_embedding.py,PR... |
-| 2026-08-01T14:27:13Z | history:519:b61e9310 | session-event | changed | ci, bugfix, huggingface, benchmark, verify, history, streams | .github/workflows/ci.yml,tests/audit/test_locomo_adapter_real_embedding.py,PR... |
-| 2026-08-01T17:00:04Z | history:520:2f7705d1 | session-event | done | audit, bugfix, retrieval, storage, security, server, mcp,... | docs/roadmap/MEMORY_GUARANTEES_CAMPAIGN.md,docs/handoffs/2026-08-01-track-s-s... |
 | 2026-08-01T17:59:57Z | history:521:ce1156ed | session-event | done | audit, bugfix, retrieval, rank, test, storage, linux, verify | .gitignore,tests/audit/test_fusion_leg_weights.py |
 | 2026-08-01T21:10:17Z | history:522:67e4bfc5 | session-event | done | storage, persist, atomicity, integrity, retry, test, veri... | seam_runtime/migrations.py,seam_runtime/storage.py,tests/audit/test_sqlite_mi... |
 | 2026-08-01T21:12:16Z | history:523:3657d08b | session-event | changed | audit, docs, verify, history, handoff, streams | PROJECT_STATUS.md,docs/roadmap/MEMORY_GUARANTEES_CAMPAIGN.md,docs/handoffs/20... |
@@ -209,10 +205,14 @@ archive_pattern: cross_index_archive/<lo>-<hi>.cross.md
 | 2026-11-29T21:57:07Z | history:711:702011b1 | session-event | changed | operator, protocol, history | AGENTS.md |
 | 2026-11-29T21:57:07Z | history:712:239eb6fd | session-event | changed | correction, history, continuity, verify | tools/history/land.py,tests/audit/test_history_sequencing.py |
 | 2026-11-29T21:57:07Z | history:713:b8d0efa1 | session-event | changed | bugfix, history, verify | tools/history/land.py,tools/history/pending.py |
+| 2026-12-01T05:31:23Z | history:714:efce366a | session-event | changed | continuity, verify, git-hooks, worktree | tools/git-hooks/install.sh,tools/history/land.py |
+| 2026-12-01T05:31:23Z | history:715:34cc6b1d | session-event | in-progress | security, pyproject, benchmark | uv.lock |
+| 2026-12-01T05:31:23Z | history:716:0d6d0445 | session-event | changed | security, benchmark, locomo, verify | uv.lock |
+| 2026-12-01T05:31:23Z | history:717:245c43e4 | session-event | changed | operator, protocol, security, worktree | uv.lock |
 
 
 ## Archive Pointers
 
 | chunk | utc_range | event_count | streams | top_topics |
 |---|---|---|---|---|
-| 0001-0579.cross.md | 2026-04-15T00:00:00Z..2026-08-01T13:51:35Z | 579 | (multi) | (multi) |
+| 0001-0583.cross.md | 2026-04-15T00:00:00Z..2026-08-01T17:00:04Z | 583 | (multi) | (multi) |
