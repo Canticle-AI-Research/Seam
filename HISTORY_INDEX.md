@@ -1,8 +1,8 @@
 # History Index
 
-total_entries: 713
-total_tokens: ~371118
-latest_id: 713
+total_entries: 717
+total_tokens: ~373891
+latest_id: 717
 source: HISTORY.md
 schema: v1
 compact: true
@@ -11,6 +11,10 @@ compact: true
 
 | id | date | status | hash | topics | supersedes |
 |---|---|---|---|---|---|
+| 717 | 2026-12-01 | changed | 245c43e4f369ef67 | operator,protocol,security,worktree | 716 |
+| 716 | 2026-12-01 | changed | 0d6d04453e7fc06e | security,benchmark,locomo,verify | 715 |
+| 715 | 2026-12-01 | in-progress | 34cc6b1df62e3f5d | security,pyproject,benchmark | 714 |
+| 714 | 2026-12-01 | changed | efce366aae6e65fc | continuity,verify,git-hooks,worktree | 713 |
 | 713 | 2026-11-29 | changed | b8d0efa156727fb7 | bugfix,history,verify | 712 |
 | 712 | 2026-11-29 | changed | 239eb6fd17473d97 | correction,history,continuity,verify | 711 |
 | 711 | 2026-11-29 | changed | 702011b15b163760 | operator,protocol,history | 710 |
@@ -747,7 +751,7 @@ compact: true
 - audit: count=146 latest=#687, #685, #675, #674, #673
 - baseline: count=1 latest=#303
 - beam: count=5 latest=#446, #445, #441, #440, #223
-- benchmark: count=208 latest=#646, #645, #571, #553, #547
+- benchmark: count=210 latest=#716, #715, #646, #645, #571
 - benchmarks: count=5 latest=#538, #509, #508, #507, #493
 - bird: count=1 latest=#319
 - branch: count=1 latest=#280
@@ -790,7 +794,7 @@ compact: true
 - consolidation: count=2 latest=#501, #306
 - context: count=4 latest=#626, #316, #315, #314
 - context-budget: count=1 latest=#328
-- continuity: count=129 latest=#712, #710, #709, #708, #707
+- continuity: count=130 latest=#714, #712, #710, #709, #708
 - contract: count=2 latest=#305, #303
 - conversation: count=1 latest=#311
 - core: count=1 latest=#328
@@ -851,7 +855,7 @@ compact: true
 - generation: count=1 latest=#365
 - ghost: count=2 latest=#609, #608
 - git: count=3 latest=#561, #360, #324
-- git-hooks: count=18 latest=#684, #644, #643, #619, #618
+- git-hooks: count=19 latest=#714, #684, #644, #643, #619
 - gitignore: count=1 latest=#406
 - gold-noise: count=1 latest=#369
 - gold-standard: count=1 latest=#038
@@ -897,7 +901,7 @@ compact: true
 - llm: count=1 latest=#313
 - loader: count=1 latest=#325
 - locking: count=5 latest=#579, #526, #461, #283, #182
-- locomo: count=89 latest=#509, #508, #507, #505, #504
+- locomo: count=90 latest=#716, #509, #508, #507, #505
 - longmemeval: count=3 latest=#441, #440, #223
 - loop: count=8 latest=#332, #312, #297, #293, #292
 - lossless: count=1 latest=#288
@@ -936,7 +940,7 @@ compact: true
 - openai: count=1 latest=#327
 - openclaw: count=1 latest=#407
 - operations: count=3 latest=#533, #532, #507
-- operator: count=21 latest=#711, #707, #706, #705, #703
+- operator: count=22 latest=#717, #711, #707, #706, #705
 - ops: count=4 latest=#428, #426, #425, #424
 - pack: count=13 latest=#623, #496, #460, #450, #448
 - packaging: count=10 latest=#501, #486, #485, #484, #483
@@ -965,14 +969,14 @@ compact: true
 - prompt: count=4 latest=#382, #365, #345, #340
 - proof: count=1 latest=#410
 - proposer: count=1 latest=#291
-- protocol: count=140 latest=#711, #710, #707, #703, #702
+- protocol: count=141 latest=#717, #711, #710, #707, #703
 - protocol/context: count=1 latest=#671
 - prov: count=1 latest=#316
 - provenance: count=38 latest=#673, #672, #655, #654, #653
 - publication: count=1 latest=#533
 - publish: count=1 latest=#410
 - pypi: count=3 latest=#485, #484, #350
-- pyproject: count=23 latest=#676, #673, #667, #666, #665
+- pyproject: count=24 latest=#715, #676, #673, #667, #666
 - qr: count=1 latest=#307
 - quality: count=23 latest=#421, #420, #419, #417, #416
 - query: count=2 latest=#319, #318
@@ -1013,7 +1017,7 @@ compact: true
 - scripts: count=1 latest=#343
 - sdk: count=2 latest=#541, #499
 - search: count=17 latest=#612, #276, #242, #240, #181
-- security: count=118 latest=#703, #678, #676, #652, #650
+- security: count=121 latest=#717, #716, #715, #703, #678
 - self-improvement: count=9 latest=#332, #312, #302, #297, #293
 - self-probe: count=1 latest=#312
 - selfhost: count=8 latest=#486, #485, #484, #483, #482
@@ -1064,7 +1068,7 @@ compact: true
 - unify: count=1 latest=#311
 - vector: count=40 latest=#672, #640, #623, #622, #533
 - vector-adapters: count=1 latest=#359
-- verify: count=506 latest=#713, #712, #709, #708, #706
+- verify: count=508 latest=#716, #714, #713, #712, #709
 - vulnerability: count=1 latest=#296
 - wandr: count=2 latest=#512, #505
 - webui: count=13 latest=#571, #545, #544, #543, #404
@@ -1073,7 +1077,7 @@ compact: true
 - workflow-permissions: count=1 latest=#298
 - workflows: count=1 latest=#501
 - workspace: count=1 latest=#461
-- worktree: count=24 latest=#709, #705, #704, #703, #699
+- worktree: count=26 latest=#717, #714, #709, #705, #704
 - wsl2: count=1 latest=#021
 - xfail: count=1 latest=#303
 - zep: count=1 latest=#384
@@ -1081,7 +1085,7 @@ compact: true
 ## status rollup
 
 - roots: 90
-- changed: 98
+- changed: 101
 - done: 542
-- in-progress: 51
+- in-progress: 52
 - planned: 22

@@ -5,6 +5,16 @@ chronology lives in `HISTORY.md`. Plans are not implementation evidence.
 
 ## Current headline
 
+**2026-12-01 — security safe-set lock bump in protected delivery (issue #321).**
+`uv.lock` moves aiohttp, certifi, filelock, multidict, oauthlib, pillow,
+setuptools, yarl and the opentelemetry packages to patched versions with no
+pin change. The full local suite and a recall control on the unmodified lock
+both cleared; the 0.528308 LoCoMo baseline is stale against current main. See
+the HISTORY entries landed with this change. Issue #321 stays open for the
+risky set (sentence-transformers, transformers, mem0ai, chromadb). Next: the
+Python move (3.14 primary, 3.15 advisory), chromadb replacement scoping, the
+`verify_merge` gaps, then the independent SEAM Doctor review.
+
 **2026-11-26 — history entries no longer collide (in protected delivery).**
 Work records unnumbered pending entries under `.seam/history-pending/`;
 `python -m tools.history.land` numbers them after main under one lock shared

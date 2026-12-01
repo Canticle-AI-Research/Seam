@@ -23713,3 +23713,246 @@ wrong.
   claims in #710; #712 lists three clarifications. Recorded here; commit
   messages are not rewritten.
 ---END-ENTRY-#713---
+
+---BEGIN-ENTRY-#714---
+id: 714
+date: 2026-12-01T05:31:23Z
+completed_at: 2026-11-29T22:09:55Z
+agent: claude-opus-5-5
+status: changed
+topics: continuity, verify, git-hooks, worktree
+commits: fix/security-deps-20261129
+refs: tools/git-hooks/install.sh,tools/history/land.py
+supersedes: 713
+tokens: 928
+---
+Post-merge record for PR #324 (history-entry sequencing, HISTORY#709-#713).
+First delivery that used the new landing flow end to end.
+
+## Qualification and merge (2026-11-29)
+
+- Independent assurance (Fable): FAIL on `19c98ec` (fixed, #712), PASS on
+  `6d17297` (observation fixed, #713), PASS on final head
+  `38e788d1bbf5e8e24a9f4d74b8052b06a7036f3c` (reviewer
+  `fable-independent-assurance-20261129c`); accepted for session
+  `5ac94aa5-8a07-4b83-97d4-b1059f94e0a9`.
+- The first push attempt was refused by the hook dispatcher ("canonical source
+  is stale or unsupported") because the dispatcher pins the canonical hook
+  SHA and `tools/git-hooks/pre-push` had changed. `bash
+  tools/git-hooks/install.sh` refreshed the pre-push dispatcher (previous hook
+  backed up under `.git/hooks/`). The push then passed every gate, including
+  the new `verify_pending` check. Other checkouts on the old pre-push are
+  refused as stale until they update from main.
+- Required checks on `38e788d`: `chroma-real-smoke` 22:00:42-22:00:58Z,
+  `repo-hygiene` 22:01:24-22:03:36Z (now runs `verify_pending` and the
+  sequencing tests), `locomo-quickstart-bil2` 22:03:38-22:04:14Z, all success.
+  Advisory `pgvector-integration` and `package-smoke` failed with the known
+  runner faults, as on main `8163d7a`.
+- Closeout request `5ac94aa5-8a07-4b83-97d4-b1059f94e0a9-0dbc0291042f5993`
+  queued `TDD_PROVEN` (seven cycles cover all seven runtime paths). An
+  independent release reviewer returned `QUALIFIED` at 22:07:22Z; stored;
+  admission passed.
+- PR head and lifecycle rechecked; `gh pr merge 324 --merge` at 22:08:04Z:
+  merge commit `0e85653e0e833ee9398bd712f60ced240efcc049`.
+
+## Exact-main verification
+
+Detached worktree `.worktrees/history-sequencing-verify-20261129` at
+`0e85653` (recorded `active` in the cleanup ledger at creation); local
+snapshot written there from its own history (the open #705 snapshot gap);
+`tools.ci.verify_merge` without `--plan` passed on the first attempt (exit 0,
+PASS, 11 canonical gates). Evidence `merge-evidence-pr324.json`, SHA-256
+`3f1b9b3ee77b54dc3ac6b368cc37e54146858e3ad1b01c1c56769b6ddf896d9f`, kept in the
+task evidence home. `verify_pending --base 8163d7a` on exact main: OK.
+
+## Cleanup
+
+- Verify worktree removed after a clean status; pruned; 31 MiB freed; ledger
+  item `removed` with the evidence hash; root record updated to `main`/`0e85653`.
+  Ledger: 29 retained, 2 active, 3 removed.
+- Root fast-forwarded to `0e85653`; branch `fix/history-entry-sequencing-20261126`
+  deleted locally after confirming `38e788d` is an ancestor of main; remote
+  branch deleted by GitHub. No open PRs, no stashes, clean tree, queue admits.
+- `seam-records: skipped - records checkout is dirty` printed again on
+  checkout; not inspected.
+
+## Open
+
+Security dependency PR (#321), the three `verify_merge` gaps (#705), the
+guarded-script per-run volume cleanup (#708; awaiting the operator's answer
+on removing session-created temporary volumes), the stale-local-ref caveat
+for `land`/pre-push (#712), then the SEAM Doctor review.
+---END-ENTRY-#714---
+
+---BEGIN-ENTRY-#715---
+id: 715
+date: 2026-12-01T05:31:23Z
+completed_at: 2026-12-01T05:06:04Z
+agent: claude-sonnet-5-5
+status: in-progress
+topics: security, pyproject, benchmark
+commits: fix/security-deps-20261129
+refs: uv.lock
+supersedes: 714
+tokens: 892
+---
+Security issue #321, safe set: lockfile-only dependency bumps. `uv.lock` only;
+`pyproject.toml` is unchanged, so no pin moved. Branch
+`fix/security-deps-20261129`, base is the #324 post-merge record.
+
+## Change
+
+`uv.lock` was regenerated within the existing pins. Package versions that
+changed (compared by parsing the committed lock and the new lock):
+
+- aiohttp 3.14.3 -> 3.14.5; certifi 2026.7.22 -> 2026.11.20
+- filelock 3.32.5 -> 4.3.2; multidict 6.7.1 -> 7.2.1; oauthlib 3.3.1 -> 4.0.1
+- pillow 12.3.0 -> 13.0.0; setuptools 84.0.0 -> 84.2.1; yarl 1.24.5 -> 1.25.1
+- opentelemetry-api, -sdk, -proto and the otlp-proto exporters 1.44.0 -> 1.45.2
+  (otlp-proto-common, otlp-proto-grpc); opentelemetry instrumentation, asgi,
+  fastapi, semantic-conventions and util-http 0.65b0 -> 0.66b2
+- added: opentelemetry-exporter-otlp-common 0.66b2. Removed: none.
+
+Each version is at or above the first-patched version named in issue #321 for
+pillow, aiohttp, certifi, filelock, oauthlib, multidict, opentelemetry-api and
+setuptools. Issue #321 stays open: the risky set (sentence-transformers,
+transformers, mem0ai, chromadb) needs pin changes and is not part of this
+change, and the non-uv manifests (evidence requirements file, archived web UI
+lockfile) are untouched.
+
+## Verification (this session, checkout `.venv` synced with
+`uv sync --frozen --inexact --extra all-extras --extra lint --extra chroma`)
+
+- `uv lock --check` resolved with no change needed.
+- Full local suite, command `pytest tests/` with the pgvector container up,
+  `PGVECTOR_TEST_DSN` set and chromadb installed: exit 0, no failures, no
+  skips, two xfails. A first run failed only on environment (`PGVECTOR_TEST_DSN`
+  unset, chromadb missing), not on the bump.
+- Free LoCoMo recall, first 100 cases, `--answerer none --judge none`, local
+  BAAI/bge-small-en-v1.5, SQLite path: `context_recall_mean` 0.678927 on the new
+  lock. The recorded baseline 0.528308 dates from 2026-05-29 and 58 commits have
+  touched retrieval and benchmark code since, so the difference is NOT yet
+  attributed to this bump. A control run of the same command on the unmodified
+  lock was started and was not complete at the time of this entry. The recall
+  gate is therefore not claimed as passed.
+
+## Environment findings
+
+- `pytest` and `jsonschema` are not declared in `pyproject.toml` or `uv.lock`.
+  `uv sync` prunes them from the checkout `.venv`; they had to be reinstalled
+  with `uv pip install`. `--all-extras` cannot be used because the `chroma` and
+  `bench-mem0` extras are declared conflicting.
+- Advisory CI failures on main (`package-smoke`: runner `libpython3.12.so.1.0`
+  not found; `pgvector-integration`: Docker daemon unavailable) are runner
+  faults, as recorded in the #324 post-merge entry.
+
+## Next
+
+Attribute or clear the recall difference with the control run, then run the
+push and protected-merge sequence once the operator authorizes push. Separate
+deliveries: the risky-set pins, the three `verify_merge` gaps (HISTORY#705),
+and the independent SEAM Doctor review.
+---END-ENTRY-#715---
+
+---BEGIN-ENTRY-#716---
+id: 716
+date: 2026-12-01T05:31:23Z
+completed_at: 2026-12-01T05:23:08Z
+agent: claude-fable-5-2
+status: changed
+topics: security, benchmark, locomo, verify
+commits: fix/security-deps-20261129
+refs: uv.lock
+supersedes: 715
+tokens: 532
+---
+Recall-gate result for the issue #321 safe-set lock bump (follow-up to the
+in-progress lock-bump entry).
+
+## Result
+
+The control run finished. Same command on both locks: free LoCoMo recall,
+first 100 cases, `--answerer none --judge none`, local BAAI/bge-small-en-v1.5,
+SQLite path, same code at `a37a309`.
+
+- Unmodified lock (control): `context_recall_mean` 0.6789269619
+- Bumped lock (candidate):   `context_recall_mean` 0.6789269619
+- Per-category values are identical (cat1 0.658763, cat2 0.716216,
+  cat3 0.366800, cat4 0.863550).
+
+The lock bump does not change recall on this slice, so the recall gate for the
+safe set passes. The recorded baseline 0.528308 (2026-05-29) is stale against
+current main; the current no-paid 100-case value on main is 0.678927. The
+baseline number in issue #321 and REPO_LEDGER should be refreshed in a
+separate change; it is not edited here.
+
+## Evidence (ignored, `.seam/evidence/security-deps-321/`)
+
+- `locomo-control.json` sha256 4e07a6356163ccb3130251831101f94551f6405d5d43849a337dae10355f15d3
+- `locomo-recall.json` sha256 c905023dbcf2136b0f8cc24b9de65d93cdf2ef0dc448d6330f9c570052b9bda1
+- Full-suite logs for the bumped lock on CPython 3.13.12 and on a scratch
+  CPython 3.14.4 environment are stored beside them; both runs of
+  `pytest tests/` exited 0 with no failures and no skips.
+
+## Workspace
+
+The control used a clean worktree `.worktrees/lock-control-20261201` (detached
+at `a37a309`) and a scratch environment outside the repo; both are removed
+after this entry, the worktree with `git worktree remove`.
+
+## Next
+
+Push and protected merge wait for operator authority. Then the Python move
+(3.14.10 primary, 3.15.2 advisory lane) and the chromadb replacement scoping,
+each as its own delivery.
+---END-ENTRY-#716---
+
+---BEGIN-ENTRY-#717---
+id: 717
+date: 2026-12-01T05:31:23Z
+completed_at: 2026-12-01T05:30:05Z
+agent: claude-fable-5-2
+status: changed
+topics: operator, protocol, security, worktree
+commits: fix/security-deps-20261129
+refs: uv.lock
+supersedes: 716
+tokens: 421
+---
+Operator authority and delivery setup for the issue #321 safe-set lock bump.
+
+## Authority
+
+The operator authorized push of branch `fix/security-deps-20261129` and protected merge of its pull request on 2026-12-01, on the condition that every gate clears and the documented procedure is followed
+(operator words: "push it, as long as we clear push if we are clearing gates
+and following proceedure land it"). No release, deployment, paid run or
+ruleset change is authorized by this.
+
+## Delivery setup
+
+- Queue admission (`closeout_queue admit`) passed before registration.
+- Session state was registered for this delivery with base
+  `0e85653e0e833ee9398bd712f60ced240efcc049` (protected main, the merge base).
+  `session_state init` takes the checked-out HEAD as base, and this session
+  had not initialized before its first commit; the clean tree was detached at
+  the merge base for the `init` call and returned to the branch, so that
+  independent assurance covers the whole branch diff including `uv.lock`
+  rather than only later commits. This is recorded as a procedure deviation:
+  registration should have happened at session start.
+- Change class: dependency lockfile plus continuity records. No runtime path
+  is changed, so no red/green cycle applies; the falsifying checks are the
+  full suite and the recall control recorded in the two earlier entries.
+
+## Workspace lifecycle deviation
+
+The recall control used worktree `.worktrees/lock-control-20261201`. It was
+created and removed in this session without a cleanup-ledger item at creation.
+It held no unique work (detached at `a37a309`, clean); its only outputs are the
+hashed result files in the task evidence home. The ledger is updated in this
+delivery's post-merge record.
+
+## Next
+
+Land pending entries, independent assurance on the exact candidate, push, PR,
+required checks, stored qualification, merge commit, exact-main verification.
+---END-ENTRY-#717---

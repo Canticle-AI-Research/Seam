@@ -12,7 +12,7 @@
     "CONTEXT.md": "5554874e1d7dd3aaba5b2c4789f05ba3c34256f8a9f34af68cce8d226c15cc4a",
     "CONTRIBUTING.md": "22fa9411903556ddafb894999cadd050fa359febd73050b700c1cc75f4bd8c37",
     "GEMINI.md": "1b4c47c4f060e49ff73df688af240341035694352220f3494226cdf7d79f94ed",
-    "PROJECT_STATUS.md": "3bffe5e0c69f62f936d588deb9a551e4cabd376811b396bc7cd61bd9431131f9",
+    "PROJECT_STATUS.md": "c127c0435b64471d9b6cc2d0b14d51db98d128fda9cac1efff9c7dc8710db7cf",
     "QWEN.md": "8da15f262029b0b49ba4530a1e406406ac01d615d1f63541c416f1830ca926ec",
     "README.md": "9060b8c56fa319576164914a8b69e2f9049fde8ee141865bf11322df4622b964",
     "REPO_LEDGER.md": "c54581996e4e3fb8644bed5188332658c0e410c1ffcf2843862b35cc823e12ba",
@@ -244,7 +244,7 @@
     },
     "PROJECT_STATUS.md": {
       "command_contract_sha256": "34c21773669d6f13872a585542309377f24b55a78e0eecbf4e291e74f9d585e0",
-      "document_sha256": "3bffe5e0c69f62f936d588deb9a551e4cabd376811b396bc7cd61bd9431131f9",
+      "document_sha256": "c127c0435b64471d9b6cc2d0b14d51db98d128fda9cac1efff9c7dc8710db7cf",
       "link_registry_sha256": "a59e810ce0669679edfa9b4721a52cf44122135e91beba29e768c9d90322cccd",
       "reasons": [
         "hand-written content added/changed; review the authored change"
